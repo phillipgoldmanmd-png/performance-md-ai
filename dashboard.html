@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>PerformanceMD · Health dashboard</title>
+<style>:root{color-scheme:dark;--ink:#f2f5f9;--soft:#a6b1c1;--muted:#8a98ad;--line:#29323e;--bg:#0c1016;--card:#131a23;--mint:#6ce3c3;--blue:#89afff;--purple:#bcabff;--amber:#f4bd76;--pink:#ff978e;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}h1,h2,h3,strong,b{font-weight:580}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.45px;line-height:1.15}h2{font-size:19px;letter-spacing:-.55px}h3{font-size:16px;letter-spacing:-.3px}button,a,select,input,textarea{font:inherit;color:inherit}button,a,select{cursor:pointer}button,a{transition:background .15s,color .15s,border .15s}button,input,select,textarea,.btn{background:#1a222e;border:1px solid #303c4c;border-radius:10px;padding:9px 13px;max-width:100%}button,.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;font-size:14px;font-weight:500}button:hover,.btn:hover{background:#253346;border-color:#435469}button:disabled{opacity:.42;cursor:default}button svg,a svg,.icon{width:19px;height:19px;flex:none;vertical-align:middle}a{text-decoration:none}p{color:var(--soft);line-height:1.6}small,.small{font-size:13px;color:var(--soft)}.eyebrow{font:11px/1.5 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}.accent{color:var(--mint)}.solid{background:var(--mint);border-color:transparent;color:#0b2723;font-weight:650}.solid:hover{background:#a2f5dd;color:#0b2723}.quiet{border-color:transparent;background:none;color:var(--soft);padding:7px}.danger{color:var(--pink)}.inline,.between,.actions,.logo,.pill{display:flex;align-items:center;gap:10px}.between{justify-content:space-between;gap:12px;flex-wrap:wrap}.actions{flex-wrap:wrap}.logo{font-size:20px;font-weight:650;letter-spacing:-.8px}.logo svg{width:33px;height:33px;color:var(--mint)}.logo span{color:var(--mint)}.side{position:fixed;left:0;top:0;bottom:0;width:220px;background:#10151d;border-right:1px solid var(--line);padding:26px 15px;display:flex;flex-direction:column;overflow:auto}.side .logo{margin:0 6px 38px}.side .eyebrow{margin:0 12px 10px}.side button,.side a{justify-content:flex-start;width:100%;padding:12px;gap:13px;color:var(--soft);background:none;border:0;font-size:14px;margin-bottom:4px}.side a{display:flex;align-items:center}.side .active{background:#193632;color:var(--mint)}.side button:hover,.side a:hover{color:white;background:#202e3b;border-radius:10px}.spacer{flex:1;min-height:28px}hr{border:none;border-top:1px solid var(--line);margin:20px 0}.side hr{margin:16px 5px}.pill{width:max-content;max-width:100%;font-size:12px;line-height:1.3;border-radius:30px;padding:6px 10px;background:#183531;color:var(--mint)}.pill:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.demo{color:#f4ca88;background:#362e22}.main{margin-left:220px}.wrap{max-width:1450px;margin:auto;padding:0 clamp(18px,3vw,52px) 50px}.top{min-height:76px;border-bottom:1px solid var(--line);margin-bottom:30px;padding:15px 0}.head{margin:28px 0 24px}.head p{margin-top:6px}.tiles,.grid,.fields{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);margin:16px 0}.half,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.full{grid-column:1/-1}.panel,.tile{border:1px solid var(--line);background:linear-gradient(140deg,#ffffff02,transparent 65%),var(--card);border-radius:17px;padding:22px;min-width:0}.tile{align-items:stretch;text-align:left;display:block;padding:18px;position:relative;overflow:hidden}.tile .inline{color:var(--soft);font-size:14px;gap:8px}.tile svg.icon{color:var(--series)}.number{font-size:32px;line-height:1.15;letter-spacing:-1.4px;font-weight:550;font-variant-numeric:tabular-nums;margin:14px 0 4px}.number small{letter-spacing:0;font-size:14px;font-weight:400}.spark{width:100%;height:38px;display:block;margin-top:12px}.graph{width:100%;display:block;overflow:visible;margin-top:15px}.legend{font-size:12px;color:var(--soft);display:flex;gap:14px;align-items:center;flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.plot{margin:20px 0 12px}.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:8px}.statline{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.statline b{font-size:20px;display:block;letter-spacing:-.6px}.stack{display:flex;height:12px;overflow:hidden;border-radius:12px;background:#283241;margin:20px 0;gap:2px}.zones .between{margin:10px 0;font-size:14px}.item{padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.item:last-child{border:0;padding-bottom:0}.item p{font-size:14px;white-space:pre-wrap}.item h3{margin-bottom:4px}.section{margin:16px 0}.hint,.empty{padding:16px;border-radius:12px;color:var(--soft);background:#1b2633;margin-top:16px;font-size:14px;overflow-wrap:anywhere}.empty{text-align:center;padding:30px 12px;background:#10171f;border:1px dashed #354253}.hint b{color:var(--ink)}.hint p{margin:6px 0}.notice{margin-top:16px;color:var(--muted);font-size:13px}.good{color:var(--mint)}.tools{margin:8px 0 16px}.foot{padding-top:24px;font-size:12px;color:var(--muted)}label{display:block;font-size:13px;color:#c0ccda}input,select,textarea{font-size:14px;min-width:0}label input,label select,textarea{display:block;width:100%;margin-top:6px;background:#0d141d;color:white;padding:11px}textarea{resize:vertical}input[type=checkbox]{width:auto;display:inline;margin-right:8px;accent-color:var(--mint)}:focus-visible{outline:2px solid var(--mint);outline-offset:2px}dialog{padding:0;max-width:min(610px,94vw);width:100%;color:inherit;background:#141b25;border:1px solid #39465a;border-radius:20px;max-height:90dvh}dialog::backdrop{background:#04080dd9;backdrop-filter:blur(5px)}dialog form{padding:24px}dialog .between:first-child{margin-bottom:14px}dialog h3{margin:20px 0 0}.error{color:#ffa9a5;margin:10px 0;white-space:pre-line}.blank{padding:30px 0}.tbl{overflow:auto;max-height:465px;margin-top:12px}table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--soft);font-size:12px;font-weight:500;position:sticky;top:0;background:#151c25}#toast:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#25473f;color:white;padding:12px 22px;border-radius:12px;box-shadow:0 10px 50px #000;z-index:4}.gate{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 20% 22%,#18332f,transparent 54%),linear-gradient(45deg,#10161f,#0c1016)}.gate footer{margin-top:15px}.gate>div{width:min(100%,940px);display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}.gate h1{font-size:clamp(40px,5.3vw,64px);margin:28px 0 20px;letter-spacing:-2.5px}.gate .panel{padding:28px}.gate label{margin:14px 0}.gate .solid{width:100%}.mobile{display:none}details{margin-top:16px}summary{cursor:pointer;color:var(--mint);font-size:14px}code{overflow-wrap:anywhere}#resultList{max-height:330px;overflow:auto}
+@media(max-width:1180px){.side{width:193px;padding:20px 10px}.side .logo{font-size:17px;margin-left:8px}.main{margin-left:193px}.tile{padding:14px}.tile .inline{font-size:13px}.grid:not(.half){grid-template-columns:1.4fr 1fr}.panel{padding:17px}.tiles,.grid{gap:12px}}
+@media(max-width:1000px){.tiles{grid-template-columns:1fr 1fr}.grid:not(.half){grid-template-columns:1fr}.side{width:182px}.main{margin-left:182px}.half{grid-template-columns:1fr}.gate>div{gap:20px}}
+@media(max-width:780px){.mobile{display:flex}.side{position:static;width:100%;padding:13px 14px 0;display:block}.side .logo{margin:0 0 9px}.side nav{display:flex;overflow-x:auto;gap:4px}.side button,.side a{width:auto;flex-shrink:0;font-size:13px;padding:10px;gap:7px}.side .eyebrow,.side .spacer,.side hr,.side .desktop{display:none}.main{margin:0}.top{min-height:auto;margin-bottom:16px}.head{margin:18px 0;align-items:flex-start}.head p{font-size:14px}.gate>div{grid-template-columns:1fr;max-width:480px}.gate .panel{padding:18px}.gate h1{margin:10px 0}.gate p{font-size:14px}.wrap{padding:0 14px 40px}.number{font-size:28px}.tiles{gap:9px}.tile small{font-size:12px}.panel{padding:15px}.fields{gap:12px}dialog form{padding:16px}.inline{flex-wrap:wrap}.brandrow{display:flex;justify-content:space-between;align-items:center}.top select{padding:7px}.top .actions{gap:6px}.top input{width:137px;padding:6px;font-size:13px}}
+@media(max-width:410px){.tile{padding:12px}.tile .inline{font-size:12px}.gate{padding:14px}.tile .icon{width:16px}.top{gap:7px}.panel .actions{gap:6px}.fields input,.fields select{padding:9px}}
+
+@media(min-width:781px){.side .mobile{display:none}}
+@media(max-width:780px){.side .brandrow a.mobile,.side .brandrow button.mobile{margin:0;width:auto}.side nav button.active{flex-shrink:0}}
+#findings .item[hidden]{display:none}
+#edit .fields .full{min-width:0}
+</style>
+
+</head>
+<body><div id="root"></div><dialog id="modal"></dialog><div role="status" id="toast"></div><noscript>Please enable JavaScript to open the dashboard.</noscript><script>'use strict';
+const today=()=>{let d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const validDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().startsWith(d);
+const move=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10);
+const span=(end,n)=>Array.from({length:n},(_,i)=>move(end,i-n+1));
+const num=x=>typeof x==='number'&&Number.isFinite(x);
+const total=a=>a.filter(num).reduce((s,x)=>s+x,0);
+const mean=a=>a.some(num)?total(a)/a.filter(num).length:null;
+const last=a=>a[a.length-1];
+const pretty=(v,n=1)=>num(v)?String(+v.toFixed(n)):'—';
+const uid=()=>crypto.randomUUID();
+const blank=()=>({version:1,goal:8,days:{},sessions:[],agents:[],journal:[],tests:[],sync:false});
+const groups={
+ 'Work & stress':{work:['Work','h',24],stress:['Perceived stress','/10',10],focus:['Focused work','min',1440],energy:['Energy','/5',5],recovery:['Perceived recovery','/5',5]},
+ 'Sleep & recovery':{sleep:['Sleep','h',24],hrv:['Oura HRV','ms',2000],sdnn:['Watch HRV (SDNN)','ms',2000],readiness:['Oura readiness','/100',100],quality:['Sleep quality','/5',5]},
+ 'Vitals & body':{weight:['Weight','kg',1000],sys:['Systolic BP','mmHg',500],dia:['Diastolic BP','mmHg',400],pulse:['Resting heart rate','bpm',400],spo2:['Oxygen saturation','%',100],temp:['Temperature','°C',60],resp:['Respiratory rate','/min',200]},
+ 'Activity':{exercise:['Watch exercise','min',1440],steps:['Steps','steps',500000],kcal:['Active energy','kcal',50000]}
+};
+const daily=Object.assign({},...Object.values(groups));
+const metrics={...daily,debt:['Sleep debt · rolling 7 days','h'],train:['Workout time','h'],activity:['Total activity time','h'],...Object.fromEntries([1,2,3,4,5].map(z=>['z'+z,['Zone '+z,'min']]))};
+const shifts=['Unspecified','Day','Night','Off','Vacation','Other'];
+const categories=['Supplement','Nootropic','Medication','Peptide','Other'];
+const panels=['Blood work','Genetics','Microbiome','Urine','Imaging','Physiology','Other'];
+function rollup(db,d){
+ const raw=db.days[d]||{}, sessions=db.sessions.filter(s=>s.date===d);
+ const minutes=sessions.length?total(sessions.map(s=>s.minutes)):null;
+ const sleeps=span(d,7).map(t=>db.days[t]?.sleep).filter(num);
+ const out={...raw,debt:sleeps.length?total(sleeps.map(v=>Math.max(db.goal-v,0))):null,coverage:sleeps.length,
+ train:num(minutes)?minutes/60:null,activity:num(minutes)||num(raw.exercise)?Math.max(minutes||0,raw.exercise||0)/60:null};
+ for(let i=1;i<=5;i++){
+  const times=sessions.map(s=>s['z'+i]).filter(num);
+  out['z'+i]=times.length?total(times):null
+ }
+ return out
+}
+function samples(db){
+ let seed=77;const random=()=>((seed=seed*16807%2147483647)/2147483647);
+ span(today(),98).forEach((d,i)=>{
+  const shift=['Day','Day','Day','Off','Night','Off','Off'][i%7],work=shift==='Off'?0:12;
+  const sleep=+(6.3+random()*1.4+(work?0:.7)).toFixed(1);
+  const minutes=[35,52,0,64,28,0,75][i%7];
+  db.days[d]={shift,work,sleep,stress:Math.round(2+random()*3+(work?2:0)),hrv:Math.round(sleep*7+random()*14),readiness:Math.round(60+random()*23+sleep),weight:+(76-i*.017+random()*.65).toFixed(1),pulse:Math.round(52+random()*7),sys:Math.round(110+random()*12),dia:Math.round(68+random()*8),spo2:98,resp:14,temp:36.6,steps:Math.round(5000+random()*6000),exercise:minutes,focus:40+Math.round(random()*70),energy:4,quality:4,recovery:3,kcal:420};
+  if(minutes)db.sessions.push({id:uid(),date:d,type:['Strength','Running','','Cycling','Walking','','Running'][i%7],minutes,z1:8,z2:minutes-20,z3:8,z4:4,z5:0,source:'Example'})
+ });
+ db.agents.push({id:uid(),name:'Example supplement',category:'Supplement',dose:1,unit:'serving',schedule:'Morning',route:'Oral',date:move(today(),-20),end:''});
+ db.journal.push({id:uid(),agent:db.agents[0].id,date:today(),time:'08:00',dose:1,unit:'serving',effect:0,note:'No clear change today.'});
+ for(const [i,v] of [5.3,5.2,5.1].entries())db.tests.push({id:uid(),date:move(today(),-75+i*36),panel:'Blood work',name:'HbA1c',value:v,unit:'%',source:'Example laboratory',note:'Illustrative value only.'});
+ return db
+}
+function parseCSV(text){
+ let rows=[],row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  let c=text[i];
+  if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}
+  else if(!quoted&&(c===','||c==='\n'||c==='\r')){row.push(cell.trim());cell='';if(c!==','){if(row.some(Boolean))rows.push(row);row=[]}}
+  else cell+=c
+ }
+ if(quoted)throw Error('Unclosed CSV quote.');
+ row.push(cell.trim());if(row.some(Boolean))rows.push(row);
+ let head=rows.shift()?.map(x=>x.toLowerCase());
+ if(!head||new Set(head).size!==head.length)throw Error('Use a unique header for each column.');
+ return rows.map((r,i)=>{if(r.length!==head.length)throw Error('Check columns in row '+(i+2));return Object.fromEntries(head.map((h,j)=>[h,r[j]]))})
+}
+function normalizeTest(t){
+ let {date,name,unit='',source='',note='',range='',panel='Other',value}=t;
+ if(!validDate(date)||!name||value==null||String(value).trim()==='')throw Error('Each result needs a date, test name and value.');
+ if(typeof value==='string'&&/^-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value.trim())&&num(+value))value=+value;
+ return {id:uid(),date,name:String(name).trim(),value:num(value)?value:String(value),unit:String(unit).trim(),source:String(source),range:String(range),panel:String(panel),note:String(note)}
+}
+function fhir(data){
+ const obs=data.resourceType==='Bundle'?(data.entry||[]).map(x=>x.resource):Array.isArray(data)?data:[data];
+ const subjects=new Set(obs.map(r=>r?.subject?.reference).filter(Boolean));
+ if(subjects.size>1)throw Error('Multiple subject references. Use a single-person file.');
+ let tests=[],skipped=0;
+ for(let o of obs){
+  if(o?.resourceType!=='Observation'||['cancelled','entered-in-error'].includes(o.status)){skipped++;continue}
+  for(let x of [o,...(o.component||[])]){
+   const q=x.valueQuantity,v=x.valueCodeableConcept,range=x.referenceRange?.[0],c=x.code?.coding?.[0];
+   let value=q?.value??x.valueString??x.valueInteger??x.valueBoolean??v?.text??v?.coding?.[0]?.display;
+   if(value==null){if(x!==o||!o.component)skipped++;continue}
+   if(q?.comparator)value=q.comparator+value;
+   try{tests.push(normalizeTest({date:(o.effectiveDateTime||o.effectivePeriod?.start||o.issued||'').slice(0,10),name:x.code?.text||c?.display||c?.code,value,unit:q?.unit||q?.code||'',range:range?.text||[range?.low?.value,range?.high?.value].map(x=>x??'').join(' – ').replace(/^ – $/,''),panel:'FHIR',source:o.performer?.[0]?.display||'FHIR Observation',note:[c?.code,x.interpretation?.[0]?.text,o.note?.[0]?.text].filter(Boolean).join(' · ')}))}catch{skipped++}
+  }
+ }
+ return {tests,skipped}
+}
+function dailyInputs(rows){
+ const days={};
+ for(let r of rows){
+  if(!validDate(r.date))throw Error('Use YYYY-MM-DD dates.');
+  let d=days[r.date]||{};
+  for(let [key,info] of Object.entries(daily)){
+   if(r[key]==null||r[key]==='')continue;
+   let v=Number(r[key]);if(!num(v)||v<0||v>info[2])throw Error('Check '+key+' on '+r.date);
+   d[key]=v;
+  }
+  if(r.shift){const label=({D:'Day',N:'Night',O:'Off',V:'Vacation','?':'Unspecified'})[r.shift]||r.shift;if(!shifts.includes(label))throw Error('Unknown shift.');d.shift=label}
+  if(Object.keys(d).length)days[r.date]=d
+ }
+ return days
+}
+function planImport(text,filename){
+ let days={},sessions=[],tests=[],skipped=0;
+ if(filename.toLowerCase().endsWith('.json')){
+  const obj=JSON.parse(text);
+  if(obj.resourceType||Array.isArray(obj))({tests,skipped}=fhir(obj));
+  else days=dailyInputs(Object.entries(obj.rows||obj).map(([date,row])=>({...row,date})))
+ }else{
+  const rows=parseCSV(text),first=rows[0]||{};
+  if('name' in first&&'value' in first)tests=rows.map(normalizeTest);
+  else if('type' in first&&'minutes' in first){
+   sessions=rows.map(r=>{
+    let s={id:uid(),date:r.date,type:r.type,minutes:+r.minutes,source:r.source||'CSV',note:r.note||''};
+    for(let i=1;i<=5;i++)if(r['z'+i])s['z'+i]=+r['z'+i];
+    checkSession(s);return s
+   })
+  }else days=dailyInputs(rows)
+ }
+ if(!tests.length&&!sessions.length&&!Object.keys(days).length)throw Error('No supported rows. Check the template, units, dates and test values.');
+ return {days,sessions,tests,skipped}
+}
+function checkSession(s){
+ let z=[s.z1,s.z2,s.z3,s.z4,s.z5].filter(x=>x!=null);
+ if(!validDate(s.date)||!s.type?.trim()||!num(s.minutes)||s.minutes<=0||s.minutes>1440||z.some(n=>!num(n)||n<0)||total(z)>s.minutes+.00001)throw Error('Enter a workout type and duration. Zone minutes cannot exceed the session length.')
+}
+function mergeDaily(db,rows,source,replace=false){
+ let changed=0;
+ for(let [d,row] of Object.entries(rows)){
+  let day=db.days[d]||{},origins=day.origins||{};
+  for(let [k,v] of Object.entries(row)){
+   if(day[k]===v)continue;
+   if(replace||day[k]==null||origins[k]===source&&source==='Device'){
+    day[k]=v;origins[k]=source;changed++
+   }
+  }
+  db.days[d]={...day,origins}
+ }
+ return changed
+}
+function signature(t){return JSON.stringify(t.type?[t.date,t.type,t.minutes,t.z1,t.z2,t.z3,t.z4,t.z5]:[t.date,t.panel,t.name,t.unit,t.value,t.source,t.range,t.note])}
+function mergeImport(db,p,overwrite){
+ let changed=mergeDaily(db,p.days,'File',overwrite);
+ for(let kind of ['sessions','tests']){
+  let seen=new Set(db[kind].map(signature));
+  for(let x of p[kind])if(!seen.has(signature(x))){db[kind].push(x);seen.add(signature(x));changed++}
+ }
+ return changed
+}
+
+'use strict';
+const privateMode=false;
+const $=id=>document.getElementById(id), root=$('root'),modal=$('modal');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={pulse:'M2 12h4l3-9 5 18 3-9h5',overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',daily:'M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2M7 2v5M17 2v5M3 10h18M7 15l3 2 5-4',train:'M2 9v6m3-9v12m14-12v12m3-9v6M5 12h14',med:'M5 11l6-6a5.66 5.66 0 1 1 8 8l-6 6a5.66 5.66 0 1 1-8-8M8 8l8 8',tests:'M8 3h8m-6 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8',trends:'M3 19V5m0 14h18M6 14l5-5 4 3 6-8',import:'M12 4v12m-5-5 5 5 5-5M4 15v5h16v-5',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4M12 14v3',sleep:'M20 15A9 9 0 1 1 9 3a9 9 0 0 0 11 12Z',work:'M3 7h18v13H3zM8 7V4h8v3M3 12h18m-9-1v3',stress:'M3 17a10 10 0 1 1 18 0M12 15l5-6M10 17h4',plus:'M12 4v16M4 12h16',x:'M6 6l12 12M6 18 18 6',plan:'M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'};
+const icon=k=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+const logo='<div class="logo">'+icon('pulse')+'<div>Performance<span>MD</span></div></div>';
+const btn=(text,action,cls='',ic='')=>'<button type="button" class="'+cls+'" data-action="'+esc(action)+'">'+(ic?icon(ic):'')+esc(text)+'</button>';
+const option=(v,t,a)=>'<option value="'+esc(v)+'" '+(String(a)===String(v)?'selected':'')+'>'+esc(t)+'</option>';
+const options=(a,v)=>a.map(x=>option(x,x,v)).join('');
+const badge=(s,c='')=>'<span class="pill '+c+'">'+esc(s)+'</span>';
+const datestr=(d,year=false)=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:year?'numeric':undefined});
+const duration=m=>num(m)?Math.floor(Math.round(m)/60)+'h '+Math.round(m)%60+'m':'—';
+const empty=s=>'<div class="empty">'+esc(s)+'</div>';
+let db,view='overview',end=today(),period=14,selected='sleep',filter='All shifts',chosen='',box,rev,key,salt,busy=false,timer,doSubmit,draft,days,rows,dirty=false;
+const nav={overview:'Overview',daily:'Daily log',train:'Training',trends:'Trends',med:'Regimen & effects',tests:'Tests & labs',plan:'Suggestions',import:'Data & settings'};
+const palette=['#73dfc1','#87afff','#b5a3ff','#f5be77','#f38f91'];
+function toast(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',4200)}
+const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+function b64(arr){let s='';for(let i=0;i<arr.length;i+=8192)s+=String.fromCharCode(...arr.subarray(i,i+8192));return btoa(s)}
+async function derive(pass,s){
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function local(path,body){
+ const r=await fetch('/'+path,{headers:{'X-PerformanceMD':'local',...(body?{'If-Match':rev,'Content-Type':'application/json'}:{})},method:body?'POST':'GET',body});
+ if(!r.ok)throw Error(r.status===409?'Another tab saved first. Reload before editing.':'Mac storage unavailable. Check the launcher, file size and free space.');
+ if(path==='vault')rev=r.headers.get('ETag');return r.json()
+}
+async function store(next){
+ if(privateMode){
+  if(JSON.stringify(next).length>48000000)throw Error('The local record is full. Reduce the size of attached reports.');
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(next)));
+  let packet={v:1,salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(data))};
+  await local('vault',JSON.stringify(packet));box=packet;
+ }
+ db=next
+}
+function unlockForm(){
+ const exist=!!box;
+ root.innerHTML='<main class="gate"><div><section>'+logo+'<h1>Your health,<br><span class="accent">in context.</span></h1><p>Compare work hours, sleep and training with your own measurements. Keep test reports, doses and daily observations together on this Mac.</p></section><form class="panel" id="access">'+badge('Personal · this Mac')+'<h2 style="margin-top:18px">'+(exist?'Unlock your dashboard':'Create your private record')+'</h2><label>Passphrase<input id="pass" type="password" required minlength="12" autocomplete="'+(exist?'current-password':'new-password')+'" placeholder="At least 12 characters"></label>'+(exist?'':'<label>Confirm passphrase<input id="repeat" type="password" required minlength="12" autocomplete="new-password"></label><p class="small">Use a unique passphrase and keep it safe. There is no reset. Only the new record and its backups are encrypted. Device exports and earlier files remain separate.</p>')+'<div class="error" id="err"></div><button class="solid">'+(exist?'Unlock':'Create record')+'</button>'+(exist?'':'<footer><label>Or restore an encrypted backup<input type="file" id="restore" accept=".pmd"></label></footer>')+'</form></div></main>';
+ $('access').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;busy=true;
+  try{
+   const p=$('pass').value;
+   if(!exist&&p!==$('repeat').value)throw Error('Passphrases do not match.');
+   let pkt=box;
+   if(!exist&&$('restore').files[0])pkt=JSON.parse(await $('restore').files[0].text());
+   salt=pkt?bytes(pkt.salt):crypto.getRandomValues(new Uint8Array(16));key=await derive(p,salt);
+   let state=blank();
+   if(pkt){
+    try{state=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(pkt.iv)},key,bytes(pkt.data))))}
+    catch{throw Error('Check your passphrase and backup. Could not unlock.')}
+    if(state.version!==1)throw Error('Unsupported record version.');
+   }
+   if(!exist)await store(state);else db=state;
+   render();resetIdle()
+  }catch(err){if($('err'))$('err').textContent=err.message;else toast(err.message)}finally{busy=false}
+  if(db?.sync)await syncDevice(true)
+ }
+}
+let idle;
+function resetIdle(){if(!privateMode||!db)return;clearTimeout(idle);idle=setTimeout(()=>{if(busy)resetIdle();else location.reload()},15*60000)}
+for(const type of ['keydown','pointerdown','wheel'])document.addEventListener(type,resetIdle,{passive:true});
+async function syncDevice(silent=false){
+ if(!privateMode||busy||modal.open)return;
+ busy=true;
+ try{
+  const feed=await local('device'),rows=dailyInputs(Object.entries(feed).map(([date,r])=>({date,...r})));
+  const next=structuredClone(db);next.sync=true;
+  const n=mergeDaily(next,rows,'Device');
+  if(n||!db.sync){await store(next);render()}
+  if(!silent||n)toast(n?n+' device readings updated':Object.keys(rows).length?'Device data up to date':'No synced data yet. Check Connect devices.command.')
+ }catch(e){toast(e.message)}finally{busy=false}
+}
+function lineChart(a,color='#73dfc1',mini=false,unit='',fixed=null){
+ const nums=a.filter(num);if(!nums.length)return mini?'<div class="spark"></div>':empty('No readings in this range. Change dates or log a measurement.');
+ const W=mini?180:560,H=mini?35:188,L=mini?1:48,T=mini?3:12,B=mini?32:172,R=W-6;
+ const min=fixed?.[0]??Math.min(...nums),max=fixed?.[1]??Math.max(...nums),pad=fixed?0:Math.max(.1,(max-min)*.14,Math.abs(max)*.015);
+ const low=min-pad,hi=max+pad, x=i=>L+(R-L)*(a.length===1?.5:i/(a.length-1)),y=v=>B-(B-T)*(v-low)/(hi-low);
+ const id='g'+Math.random().toString(36).slice(2);
+ let svg='<svg class="'+(mini?'spark':'graph')+'" viewBox="0 0 '+W+' '+H+'" '+(mini?'preserveAspectRatio="none"':'')+' role="img" aria-label="Trend from '+pretty(nums[0],3)+' to '+pretty(last(nums),3)+' '+esc(unit)+'"><defs><linearGradient id="'+id+'" x1="0%" x2="0%" y1="0%" y2="100%"><stop stop-color="'+color+'" stop-opacity=".23"/><stop offset="100%" stop-color="'+color+'" stop-opacity=".005"/></linearGradient></defs>';
+ if(!mini)for(let j=0;j<=4;j++){
+  const v=hi-(hi-low)*j/4;
+  svg+='<path d="M'+L+' '+y(v)+'H'+R+'" stroke="#303c49" stroke-dasharray="4 4"/><text x="0" y="'+(y(v)+4)+'" fill="#92a4b7" font-size="12">'+pretty(v,2)+'</text>'
+ }
+ for(let i=0;i<a.length;){
+  if(!num(a[i])){i++;continue}
+  let start=i,path='';
+  while(i<a.length&&num(a[i])){path+=(path?'L':'M')+x(i)+' '+y(a[i]);i++}
+  svg+='<path d="'+path+'V'+B+'H'+x(start)+'Z" fill="url(#'+id+')"/><path d="'+path+'" stroke="'+color+'" stroke-width="2.3" stroke-linejoin="round" fill="none"/>';
+  for(let j=start;j<i;j++)if(!mini&&a.length<=35||i-start===1||j===a.length-1)svg+='<circle cx="'+x(j)+'" cy="'+y(a[j])+'" r="'+(mini?2:3.6)+'" fill="'+color+'" stroke="#101721"><title>'+pretty(a[j],4)+' '+esc(unit)+'</title></circle>'
+ }
+ return svg+'</svg>'
+}
+function axis(ds){return '<div class="axis">'+[...new Set([ds[0],ds[Math.floor(ds.length/2)],last(ds)])].filter(Boolean).map(d=>'<span>'+datestr(d)+'</span>').join('')+'</div>'}
+const panel=(title,content,extra='')=>'<section class="panel"><div class="between"><h2>'+title+'</h2>'+extra+'</div>'+content+'</section>';
+function tile(k,ic,c){
+ let a=rows.map(r=>r[k]),v=last(a.filter(num)),idx=a.lastIndexOf(v),dt=idx>=0?days[idx]:null;
+ return '<button class="tile" style="--series:'+c+'" data-action="trend:'+k+'"><div class="inline">'+icon(ic)+metrics[k][0]+'</div><div class="number">'+pretty(v)+' <small>'+metrics[k][1]+'</small></div><small>'+(dt?datestr(dt)+' · latest':'No reading')+'</small>'+lineChart(a,c,true)+'</button>'
+}
+const stats=items=>'<div class="statline">'+items.map(([k,v])=>'<div><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>';
+const series=k=>rows.map(r=>r[k]);
+const sumOrNull=a=>a.some(num)?total(a):null;
+function compareShift(){
+ const pair=days.slice(1).map((d,i)=>({hours:rows[i].work,sleep:rows[i+1].sleep,shift:rows[i].shift}));
+ const valid=pair.filter(r=>num(r.hours)&&num(r.sleep)&&r.shift!=='Night'),long=valid.filter(r=>r.hours>=10),off=valid.filter(r=>r.hours===0);
+ if(long.length<3||off.length<3)return ['Compare rest after work','Log at least three days of 10+ hours and three days off, each followed by a sleep reading. Night shifts are excluded from this comparison.'];
+ const diff=mean(off.map(r=>r.sleep))-mean(long.map(r=>r.sleep));
+ return ['Sleep after long shifts','You recorded '+pretty(Math.abs(diff)*60,0)+' minutes '+(diff>0?'less':'more')+' sleep after long days ('+long.length+') than days off ('+off.length+'). This comparison excludes night shifts and cannot show cause. '+(diff>.25?'Try keeping the same wind-down time after the next three long days.':'Keep tracking wake dates as your rotation changes.')];
+}
+const inRange=r=>r.date>=days[0]&&r.date<=end;
+const matches=(arr)=>arr.filter(inRange).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
+function zones(){
+ let sessions=matches(db.sessions),minutes=total(sessions.map(r=>r.minutes)),values=palette.map((_,i)=>total(sessions.map(s=>s['z'+(i+1)]))),all=[...values,Math.max(0,minutes-total(values))];
+ return '<div class="number">'+duration(minutes)+' <small>logged sessions</small></div><div class="stack">'+all.map((n,i)=>n?'<span style="flex:'+n+';background:'+(palette[i]||'#627086')+'"></span>':'').join('')+'</div><div class="zones">'+all.map((n,i)=>'<div class="between"><span><i class="dot" style="background:'+(palette[i]||'#627086')+'"></i>'+(i===5?'Unclassified':'Zone '+(i+1))+'</span><span>'+duration(n)+'</span></div>').join('')+'</div>'
+}
+function suggestions(){
+ const a=[],recent=rows.slice(-7),s=recent.filter(r=>num(r.sleep)),w=recent.filter(r=>num(r.work)&&num(r.stress));
+ if(s.length>=3){
+  let gap=total(s.map(r=>Math.max(0,db.goal-r.sleep)));
+  a.push(['Sleep opportunity',pretty(gap)+' h below your '+db.goal+' h target across '+s.length+' recorded days in the last week. '+(gap>0?'Try reserving a consistent wind-down window before the next comparable shift.':'Keep the same schedule for another week and compare your energy.')])
+ }else a.push(['Start with your sleep window','Record sleep on three or more days and check the target in Data & settings. Missing nights do not count as zero.']);
+ if(w.length>=2){
+  let long=w.filter(r=>r.work>=10);
+  a.push(['Workload and stress',long.length?long.length+' days of 10+ hours averaged '+pretty(mean(long.map(r=>r.stress)))+'/10 stress. Leave a decompression break after your next long shift and log how it goes.':'You logged '+w.length+' work and stress pairs. Compare the same shift type before changing your routine.'])
+ }else a.push(['Measure work strain','Enter hours and a stress rating together. Record zero hours on days off.']);
+ a.push(compareShift());
+ const sessions=matches(db.sessions);if(sessions.some(s=>total([s.z1,s.z2,s.z3,s.z4,s.z5])<s.minutes))a.push(['Review training zones','Some minutes have no zone. Use your device’s zone breakdown before comparing intensity.']);
+ if(db.agents.length)a.push(['Review your regimen','Bring your current list and effect journal to a clinician or pharmacist. A change after a dose does not establish cause.']);
+ if(db.tests.some(t=>!t.source))a.push(['Preserve test context','Add the reporting lab, units and reference range before comparing results.']);
+ return a.map(([k,v])=>'<div class="item"><h3>'+k+'</h3><p>'+esc(v)+'</p></div>')
+}
+function overview(){
+ let a=series('sleep'),now=last(rows),s=sumOrNull(series('activity'));
+ return (privateMode&&!Object.keys(db.days).length?'<div class="between panel section"><div><h3>Start with one day</h3><p class="small">Log a reading, bring in a file or enable your device feed.</p></div>'+btn('Import or connect','nav:import','', 'import')+'</div>':'')+'<div class="tiles">'+[['sleep','sleep'],['hrv','pulse'],['work','work'],['stress','stress']].map(([k,ic],i)=>tile(k,ic,palette[i])).join('')+'</div><div class="grid">'+panel('Sleep & recovery','<div class="number">'+pretty(mean(a))+' <small>h / recorded night</small></div>'+lineChart(a,palette[0],false,'hours')+axis(days)+stats([['7-day sleep debt',pretty(now.debt)+' h'],['Nights logged',now.coverage+' / 7'],['Daily target',db.goal+' h']]),btn('All trends','nav:trends','quiet'))+panel('Training zones',zones(),btn('Log','session','quiet','plus'))+'</div><div class="grid half">'+panel('What to try',suggestions().slice(0,2).join(''),btn('See all','nav:plan','quiet'))+panel('Activity & vitals',stats([['Exercise',num(s)?duration(s*60):'—'],['Work hours',pretty(sumOrNull(series('work')))]])+['pulse','weight','spo2','readiness'].map(k=>'<div class="item between"><span>'+metrics[k][0]+'</span><span>'+pretty(last(series(k).filter(num)))+' <small>'+metrics[k][1]+'</small></span></div>').join('')+'<small>Latest recorded vitals within range</small>')+'</div>'
+}
+const table=(heads,rs)=>'<div class="tbl"><table><thead><tr>'+heads.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rs.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+function dailyPage(){
+ let recorded=days.filter(d=>db.days[d]).reverse();
+ return panel('Daily measurements',recorded.length?table(['Day','Shift','Work (h)','Stress','Sleep (h)','HRV (ms)','BP','Weight (kg)',''],recorded.map(d=>{let r=db.days[d];return [datestr(d),esc(r.shift||'—'),pretty(r.work),pretty(r.stress),pretty(r.sleep),pretty(r.hrv),pretty(r.sys)+' / '+pretty(r.dia),pretty(r.weight),btn('Edit','day:'+d)]})):empty('Log the first day in this period to see it here.'),btn('Log day','day','solid','plus'))+'<div class="section">'+panel('Other measurements','<p class="notice">Track an additional numeric or text measurement with any unit. Reuse the same name, category and unit to see its trend.</p>',btn('Add result','test'))+'</div>'
+}
+function training(){
+ const sessions=matches(db.sessions),types=[...new Set(sessions.map(x=>x.type))];
+ return '<div class="grid half">'+panel('Time in zones',zones())+panel('Workout types',types.map(k=>'<div class="between item"><span>'+esc(k)+'</span>'+duration(total(sessions.filter(s=>s.type===k).map(x=>x.minutes)))+'</div>').join('')+stats([['Watch total',duration(sumOrNull(series('exercise')))],['Combined estimate',duration(num(sumOrNull(series('activity')))?total(series('activity'))*60:null)]])+'<p class="notice">Combined time uses the higher of Watch minutes and logged workout minutes each day. This avoids adding the same session twice but may miss separate activity. Only logged workouts have zones.</p>')+'</div>'+panel('Session history',sessions.length?sessions.map(s=>'<div class="item between"><div><h3>'+esc(s.type)+' · '+duration(s.minutes)+'</h3><p>'+datestr(s.date)+' · '+esc(s.source||'Manual')+'</p><small>'+[1,2,3,4,5].map(z=>'Z'+z+' '+pretty(s['z'+z])).join(' · ')+' min</small><p>'+esc(s.note)+'</p></div>'+btn('Edit','session:'+s.id)+'</div>').join(''):empty('Add a workout with its duration and zone minutes.'),btn('Workout','session','solid','plus'))
+}
+const listOptions=(items,sel)=>items.map(([k,v])=>option(k,v,sel)).join('');
+function seriesList(){
+ let items=Object.entries(metrics).map(([k,[name,u]])=>[k,name+' · '+u]);
+ for(const t of new Set(db.sessions.map(s=>s.type)))items.push(['type:'+t,t+' · min']);
+ for(const a of db.agents){
+  for(const u of new Set(db.journal.filter(j=>j.agent===a.id&&num(j.dose)).map(j=>j.unit)))items.push(['dose:'+a.id+':'+u,a.name+' · logged dose ('+u+')']);
+  items.push(['effect:'+a.id,a.name+' · effect rating'])
+ }
+ return items
+}
+function values(k){
+ if(Object.hasOwn(metrics,k))return series(k);
+ if(k.startsWith('type:'))return days.map(d=>sumOrNull(db.sessions.filter(s=>s.date===d&&s.type===k.slice(5)).map(s=>s.minutes)));
+ let [part,id,...u]=k.split(':');
+ return days.map(d=>{let a=db.journal.filter(j=>j.agent===id&&j.date===d);return part==='dose'?sumOrNull(a.filter(j=>j.unit===u.join(':')).map(j=>j.dose)):mean(a.map(j=>j.effect))})
+}
+function trends(){
+ let items=seriesList();if(!items.some(([k])=>k===selected))selected='sleep';
+ const metric=values(selected), from=days[0], prev=Object.hasOwn(metrics,selected)?span(move(from,-1),period).map(d=>rollup(db,d)).filter(r=>filter==='All shifts'||filter===(r.shift||'Unspecified')).map(r=>r[selected]).filter(num):[];
+ const vals=metric.map((v,i)=>filter==='All shifts'||filter===(rows[i].shift||'Unspecified')?v:null),nums=vals.filter(num);
+ return panel('Explore a measurement','<div class="fields section"><label>Metric<select id="metric">'+listOptions(items,selected)+'</select></label><label>Shift type<select id="filter">'+options(['All shifts',...shifts],filter)+'</select></label></div>'+stats([['Average',pretty(mean(nums),3)],['Minimum',pretty(Math.min(...nums),3)],['Maximum',pretty(Math.max(...nums),3)],['Recorded days',nums.length],...(prev.length?[['Prior average ('+prev.length+' days)',pretty(mean(prev),3)],['Change',nums.length?pretty(mean(nums)-mean(prev),3):'—']]:[])])+lineChart(vals,palette[1])+axis(days)+'<p class="notice">Gaps mean no record or a filtered day. Sleep debt sums each recorded day’s shortfall against your current target over seven calendar days. Extra sleep does not reduce it. This is a planning estimate.</p>'+table(['Day','Shift','Value','Source'],days.map((d,i)=>[datestr(d,true),esc(rows[i].shift||'—'),pretty(vals[i],4),esc(rows[i].origins?.[selected]||(!Object.hasOwn(daily,selected)?'Calculated':privateMode?'Manual':'Example'))]).filter((r,i)=>num(vals[i])).reverse()),btn('Lab trends','nav:tests','quiet'))+'<div class="section">'+panel('Compare shifts',table(['Shift','Days','Sleep (h)','Work (h)','Stress','HRV (ms)'],shifts.map(s=>{let a=rows.filter((r,i)=>db.days[days[i]]&&(r.shift||'Unspecified')===s);return [s,a.length,...['sleep','work','stress','hrv'].map(k=>pretty(mean(a.map(r=>r[k]))))]}).filter(r=>r[1])))+'</div>'
+}
+const agentName=id=>db.agents.find(a=>a.id===id)?.name||'Unknown';
+function regimen(){
+ const sorted=[...db.agents].sort((a,b)=>a.name.localeCompare(b.name));
+ const logs=matches(db.journal);
+ return panel('Regimen on '+datestr(end),sorted.length?sorted.map(a=>'<div class="between item"><div><small>'+esc(a.category)+' · '+(a.date>end?'Planned':a.end&&a.end<end?'Ended':'Current')+'</small><h3>'+esc(a.name)+'</h3><p>'+esc([a.dose,a.unit,a.route,a.schedule].filter(v=>v!==''&&v!=null).join(' '))+'</p><small>'+esc(a.date)+(a.end?' to '+esc(a.end):' onward')+'</small><p>'+esc(a.note)+'</p></div><div class="actions">'+btn('Edit','agent:'+a.id)+btn('Log dose or effect','dose:'+a.id)+'</div></div>').join(''):empty('Add a supplement, medication, nootropic or peptide. Use the dose from your own record.'),btn('Add item','agent','solid','plus'))+'<div class="section">'+panel('Dose & effect journal',logs.length?logs.map(j=>'<div class="between item"><div><small>'+esc(j.date)+' '+esc(j.time)+'</small><h3>'+esc(agentName(j.agent))+' · '+(num(j.dose)?esc(j.dose)+' '+esc(j.unit):'Observation')+'</h3><p>'+esc(j.note)+'</p><small>Effect rating '+pretty(j.effect)+' · Side effects: '+esc(j.adverse||'not recorded')+'</small></div><div class="actions">'+btn('Trend','trend:effect:'+j.agent,'quiet')+btn('Edit','journal:'+j.id)+'</div></div>').join(''):empty('No dose or effect entries for this period.'),btn('All trends','nav:trends','quiet'))+'</div><p class="notice">This journal records use. It does not assess safety, interactions or appropriate doses. Review changes with your clinician.</p>'
+}
+const testKey=t=>JSON.stringify([t.panel,t.name,t.unit]);
+function tests(){
+ const list=[...db.tests].sort((a,b)=>b.date.localeCompare(a.date)),groups=[...new Set(list.map(testKey))];
+ if(!groups.includes(chosen))chosen=groups[0];
+ let match=list.filter(r=>testKey(r)===chosen).reverse(),numeric=match.filter(r=>num(r.value));
+ let chart=groups.length?panel('Result history','<label class="section">Test and unit<select id="labselect">'+listOptions(groups.map(g=>[g,JSON.parse(g).filter(Boolean).join(' · ')]),chosen)+'</select></label>'+(numeric.length?stats([['Latest numeric value',last(numeric).value+' '+last(numeric).unit],['Measured',last(numeric).date],['Results',numeric.length]])+lineChart(numeric.map(x=>x.value),palette[2])+axis(numeric.map(x=>x.date))+'<p class="notice">All dates, spaced by result order. The same name, category and units are grouped. Check lab methods before comparing.</p>':'<p>Text findings appear below.</p>')+table(['Date','Result','Reported range','Source'],match.slice().reverse().map(r=>[datestr(r.date,true),esc(r.value)+' '+esc(r.unit),esc(r.range),esc(r.source)]))):'';
+ return panel('Test library','<p class="notice">All dates · Blood work, genetics, microbiome, imaging or any other test. Enter a number or a written finding. Use your reporting lab’s range.</p><div class="section actions">'+btn('Import results','nav:import')+'<input id="testsearch" type="search" placeholder="Search reports" aria-label="Search reports"></div>',btn('New result','test','solid','plus'))+'<div class="section">'+chart+'</div>'+panel('All findings',list.length?'<div id="findings">'+list.map(t=>'<div class="item"><div class="between"><small>'+esc(t.panel)+' · '+esc(t.date)+' · '+esc(t.source)+'</small><div class="actions">'+btn('History','history:'+t.id,'quiet')+btn('Edit','test:'+t.id)+'</div></div><h3>'+esc(t.name)+' · '+esc(t.value)+' '+esc(t.unit)+'</h3><p>'+esc(t.range?'Reference: '+t.range:'')+'</p><p>'+esc(t.note)+'</p>'+(t.file?btn('Download '+t.file.name,'file:'+t.id):'')+'</div>').join('')+'</div>':empty('No test results yet.'))
+}
+const templates={daily:'date,shift,'+Object.keys(daily).join(','),tests:'date,panel,name,value,unit,range,source,note',sessions:'date,type,minutes,z1,z2,z3,z4,z5,source,note'};
+function settings(){
+ return '<div class="grid half">'+panel('Wearable data','<p class="notice">Oura · sleep duration, overnight HRV and readiness<br>Apple Health · exercise minutes</p>'+(privateMode?'<p class="notice">Reads your existing Mac sync cache when unlocked, then every 15 minutes. Manual entries take priority. Set up devices with Connect devices.command first. The cache itself is separate and unencrypted.</p><p id="statusInfo" class="hint"></p><div class="actions section">'+btn(db.sync?'Refresh now':'Enable device import','sync','solid')+(db.sync?btn('Pause','pause'):'')+'</div>':'<p class="hint">Live device connections are available only through the separate Mac setup.</p>')+['sleep','hrv','readiness','exercise'].map(k=>'<div class="between item">'+daily[k][0]+'<small>'+esc(last(Object.keys(db.days).sort().filter(d=>db.days[d].origins?.[k]==='Device'))||'No sync')+'</small></div>').join(''))+panel('Personal settings','<div class="item between">Sleep target '+db.goal+' hours'+btn('Change','goal')+'</div>'+(privateMode?'<p class="notice">Encrypted record on this Mac. Auto-lock after 15 minutes of inactivity. Keep a backup and remember your passphrase.</p><div class="section actions">'+btn('Review saved roster','schedule')+btn('Save encrypted backup','backup')+btn('Lock','lock','quiet','lock')+'</div>':'<p class="hint">Fictional data only. Reload this demo to reset changes. No personal uploads or persistent records here.</p>'))+'</div>'+panel('Import data','<p class="notice">Import matching CSV files from any source, the original Wearables.csv, daily JSON, the earlier check-in backup or single-person FHIR Observation JSON / Bundles. Review before merging. Reports can also be entered manually under Tests & labs.</p><div class="actions section">'+Object.keys(templates).map(k=>btn(k+' CSV template','template:'+k)).join('')+'</div><small>Dates YYYY-MM-DD · time in minutes except work and sleep in hours · weight in kg · temperature °C · blank means unknown. Use the same units as the daily log. Zone minutes are portions of the workout.</small>'+(privateMode?'<label class="section">Select a CSV or JSON file<input id="import" type="file" accept=".csv,.json"></label>':'<p class="hint">File imports are disabled in the website demo.</p>'))
+}
+function render(){
+ days=span(end,period);rows=days.map(d=>rollup(db,d));
+ const showRange=!['tests','import'].includes(view);
+ const content={overview,daily:dailyPage,train:training,trends,tests,med:regimen,import:settings,plan:()=>panel('Adjustments to consider','<p class="notice">Based on simple rules and your own entries. No diagnosis, dosing advice or automatic changes.</p>'+suggestions().join(''))};
+ root.innerHTML='<aside class="side"><div class="brandrow">'+logo+(privateMode?btn('Lock','lock','mobile quiet','lock'):'<a class="mobile" style="width:auto" href="index.html">Archive ↗</a>')+'</div><div class="eyebrow">Workspace</div><nav>'+Object.entries(nav).map(([k,v])=>btn(v,'nav:'+k,k===view?'active':'',k)).join('')+'</nav><div class="spacer"></div><hr><div class="desktop">'+(privateMode?btn('Lock record','lock','','lock'):'<a href="index.html">← Public archive</a>')+'</div></aside><div class="main"><main class="wrap"><div class="between top">'+(privateMode?badge('Personal · on this Mac'):badge('Demo only · use fictional data','demo'))+(showRange?'<div class="actions"><select aria-label="Date range" id="period">'+[7,14,30,90,365].map(n=>option(n,n+' days',period)).join('')+'</select><input aria-label="Through date" type="date" id="end" value="'+end+'"></div>':'')+'</div><div class="between head"><div><h1>'+({overview:'Health overview',tests:'Tests & labs',med:'Regimen & effects'}[view]||nav[view])+'</h1><p>'+(showRange?datestr(days[0],true)+' – '+datestr(end,true):view==='tests'?'Keep measurements and reports together.':'Manage sources and preferences.')+'</p></div>'+(['overview','trends','plan'].includes(view)?btn('Log day','day','solid','plus'):'')+'</div>'+content[view]()+'<div class="foot">'+(privateMode?'Personal tracking only. No clinician monitoring or treatment decisions.':'Illustrative records. Changes disappear on reload. Never enter personal health information here.')+'</div></main></div>';
+ const select=(id,fn)=>{if($(id))$(id).onchange=e=>{fn(e.target.value);render()}};
+ select('period',v=>period=+v);select('end',v=>{if(validDate(v))end=v});select('metric',v=>selected=v);select('filter',v=>filter=v);select('labselect',v=>chosen=v);
+ if($('findings')&&$('testsearch'))$('testsearch').oninput=e=>{for(let row of $('findings').children)row.hidden=!row.textContent.toLowerCase().includes(e.target.value.toLowerCase())};
+ if($('import')){
+  $('import').onchange=e=>preview(e.target.files[0]);
+  local('status').then(r=>{if($('statusInfo'))$('statusInfo').textContent=r.checked?'Last check '+r.checked.replace('T',' ')+' · Oura '+r.status.Oura+' · Watch '+r.status.Watch:'No device check yet. Manual entry is available.'}).catch(()=>{});
+ }
+}
+function inp(name,title,val='',type='text',extras=''){
+ return '<label>'+esc(title)+'<input autocomplete="off" name="'+name+'" type="'+type+'" value="'+esc(val)+'" '+extras+'></label>'
+}
+const number=(k,t,v,max,min=0,req=false)=>inp(k,t,v,'number','step="any" min="'+min+'" max="'+max+'" '+(req?'required':''));
+const dateIn=(v=end)=>inp('date','Date',v,'date','required');
+const selectIn=(k,t,opt,v)=>'<label>'+esc(t)+'<select name="'+k+'">'+options(opt,v)+'</select></label>';
+const note=(v='',label='Notes')=>'<label class="full">'+esc(label)+'<textarea name="note" rows="3" maxlength="12000">'+esc(v)+'</textarea></label>';
+function ask(title,body,handler,del='',commit='Save'){
+ if(modal.open)modal.close();
+ modal.innerHTML='<form autocomplete="off" id="edit"><div class="between"><h2>'+esc(title)+'</h2>'+btn('Close','cancel','quiet','x')+'</div>'+(!privateMode?'<p class="small">Sample entries only. Changes last until reload.</p>':'')+'<div class="fields section">'+body+'</div><div class="error" id="err" role="alert"></div><div class="between">'+(del?btn('Delete',del,'danger'):'<span></span>')+'<button class="solid">'+esc(commit)+'</button></div></form>';
+ modal.showModal();modal.scrollTop=0;
+ $('edit').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;busy=true;
+  let old=end;
+  try{
+   let next=structuredClone(db),f=Object.fromEntries(new FormData(e.target));
+   for(let el of e.target.elements)if(el.name&&el.type==='number'){if(el.value!=='')f[el.name]=Number(el.value);else delete f[el.name]}
+   for(let k of Object.keys(f))if(typeof f[k]==='string')f[k]=f[k].trim();
+   if(f.date&&!validDate(f.date))throw Error('Use a valid date.');
+   await handler(next,f);await store(next);modal.close();render();toast(privateMode?'Saved on this Mac':'Demo updated')
+  }catch(err){end=old;$('err').textContent=err.message}finally{busy=false}
+ }
+}
+function dayForm(d=end){
+ const r=db.days[d]||{};
+ let html=dateIn(d)+selectIn('shift','Shift on start date',shifts,r.shift)+'<p class="full small">Use the wake date for sleep. Leave missing readings blank. Enter 0 for no work or exercise. Stress runs from 0 to 10. Higher ratings mean more of each measure.</p>';
+ for(let [g,list] of Object.entries(groups)){
+  html+='<h3 class="full">'+g+'</h3>';
+  for(let [k,[name,u,max]] of Object.entries(list))html+=number(k,name+' · '+u+(r.origins?.[k]?' ('+r.origins[k]+')':''),r[k],max,max===5?1:0)
+ }
+ html+=note(r.note);
+ ask('Daily log',html,(next,f)=>{
+  if(f.date!==d)throw Error('Reopen the correct date.');
+  if(num(f.sys)&&num(f.dia)&&f.sys<=f.dia)throw Error('Check the order of your blood pressure readings.');
+  const origins={};for(let k of Object.keys(daily))if(f[k]!=null)origins[k]=r[k]===f[k]?(r.origins?.[k]||'Manual'):'Manual';
+  delete f.date;next.days[d]={...f,origins};end=d
+ },db.days[d]?'del:days:'+d:'');
+ const form=$('edit'),weight=form.elements.namedItem('weight'),temp=form.elements.namedItem('temp');
+ const units=document.createElement('div');units.className='full small';units.innerHTML='<div class="actions"><label>Convert from pounds<input type="number" step="any" min="0" placeholder="lb" id="lb"></label><label>Convert from °F<input type="number" step="any" placeholder="°F" id="fahrenheit"></label></div><p class="notice">Converted readings populate the kg and °C fields above.</p>';
+ form.elements.namedItem('resp').parentElement.after(units);
+ $('lb').oninput=e=>{if(e.target.value)weight.value=(+e.target.value*.45359237).toFixed(2)};
+ $('fahrenheit').oninput=e=>{if(e.target.value)temp.value=((+e.target.value-32)*5/9).toFixed(2)};
+ const date=form.elements.namedItem('date');date.onchange=()=>{if(validDate(date.value))dayForm(date.value)}
+}
+function editRecord(kind,id='',parent=''){
+ const r=db[kind].find(x=>x.id===id)||{};
+ const del=r.id?'del:'+kind+':'+r.id:'';
+ const save=(next,f)=>{
+  f.id=id||uid();if(id)next[kind]=next[kind].map(x=>x.id===id?f:x);else next[kind].push(f);
+  if(kind!=='tests'&&kind!=='agents'&&!inRange(f))end=f.date
+ };
+ if(kind==='sessions')ask('Log workout',dateIn(r.date)+inp('type','Exercise type',r.type,'text','required placeholder="Run, lifting, cycling…"')+number('minutes','Duration · minutes',r.minutes,1440,0.01,true)+inp('source','Source',r.source||'Manual')+'<h3 class="full">Heart rate zones · minutes</h3><p class="small full">Use the five zones from your training device. Unassigned time stays unclassified.</p>'+palette.map((_,i)=>number('z'+(i+1),'Zone '+(i+1),r['z'+(i+1)],1440)).join('')+note(r.note),(next,f)=>{checkSession(f);save(next,f)},del);
+ if(kind==='agents')ask('Regimen item',inp('name','Name',r.name,'text','required')+selectIn('category','Category',categories,r.category)+number('dose','Listed amount per dose',r.dose,1e10)+inp('unit','Unit',r.unit,'text','placeholder="mg, mL, tablet…"')+inp('schedule','Usual timing or frequency',r.schedule)+inp('route','Route',r.route)+inp('date','Start date',r.date||end,'date','required')+inp('end','Last day (optional)',r.end,'date')+note(r.note,'Purpose, prescriber or other notes'),(next,f)=>{
+  if(!f.name||num(f.dose)&&!f.unit||f.end&&f.end<f.date)throw Error('Check the name, dose unit and start/end dates.');
+  save(next,f)
+ },del);
+ if(kind==='journal'){
+  let a=db.agents.find(x=>x.id===(parent||r.agent));
+  ask(a.name,dateIn(r.date)+inp('time','Time',r.time||new Date().toTimeString().slice(0,5),'time')+number('dose','Actual dose (blank for observation)',r.dose,1e10)+inp('unit','Unit',r.unit||a.unit)+number('effect','Effect · −5 worse to +5 better',r.effect,5,-5)+inp('adverse','Side effects',r.adverse)+note(r.note,'What changed? Include timing and context.'),(next,f)=>{
+   if(num(f.dose)&&!f.unit)throw Error('Specify a unit for the actual amount.');
+   if(!num(f.dose)&&!num(f.effect)&&!f.note&&!f.adverse)throw Error('Record an amount, rating or observation.');
+   save(next,{...f,agent:a.id})
+  },del)
+ }
+ if(kind==='tests'){
+  ask('Test result',dateIn(r.date)+selectIn('panel','Category',[...new Set([...panels,r.panel].filter(Boolean))],r.panel)+inp('name','Test or marker',r.name,'text','required placeholder="Ferritin, variant, imaging…"')+inp('value','Result · number or text',r.value,'text','required')+inp('unit','Unit as reported',r.unit)+inp('range','Lab reference range',r.range)+inp('source','Lab or source',r.source)+note(r.note,'Report details, method and interpretation as provided')+(privateMode?'<label class="full">Attach PDF or image · up to 5 MB<input name="report" type="file" accept="application/pdf,image/jpeg,image/png"></label>'+(r.file?'<label class="full"><input type="checkbox" name="detach">Remove '+esc(r.file.name)+'</label>':''):''),async(next,f)=>{
+   let x=normalizeTest(f);if(r.file&&!f.detach)x.file=r.file;
+   if(f.report?.size){
+    if(f.report.size>5000000||!['application/pdf','image/jpeg','image/png'].includes(f.report.type))throw Error('Choose a PDF, JPEG or PNG no larger than 5 MB.');
+    x.file={name:f.report.name,type:f.report.type,data:b64(new Uint8Array(await f.report.arrayBuffer()))}
+   }
+   save(next,x);chosen=testKey(x)
+  },del)
+ }
+}
+function download(data,name,mime){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}
+async function preview(file){
+ if(!file||!privateMode)return;
+ try{
+  if(file.size>5000000)throw Error('Choose a file smaller than 5 MB.');
+  const p=planImport(await file.text(),file.name),d=Object.keys(p.days).sort();
+  const rows=[...d.map(x=>[x,Object.entries(p.days[x]).map(([k,v])=>k+' '+v).join(' · ')]),...p.tests.map(t=>[t.date,t.name+' '+t.value+' '+t.unit]),...p.sessions.map(s=>[s.date,s.type+' · '+s.minutes+' min'])];
+  let temp=structuredClone(db),changes=mergeImport(temp,p,false);
+  ask('Review import','<div class="full"><p>'+d.length+' daily records · '+p.sessions.length+' workouts · '+p.tests.length+' results · '+p.skipped+' unsupported resources skipped</p><p class="notice">Check that these records are yours and the units match. '+changes+' new values or records by default. Repeated identical workout or test entries are skipped.</p>'+table(['Day','Data'],rows.map(r=>r.map(esc)))+(d.length?'<label><input type="checkbox" name="overwrite">Replace overlapping daily values</label>':'')+'</div>',(next,f)=>{mergeImport(next,p,!!f.overwrite);end=rows.map(r=>r[0]).sort().pop()},'','Merge')
+ }catch(e){toast(e.message)}
+ finally{if($('import'))$('import').value=''}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');if(!b||busy)return;
+ const [k,...rest]=b.dataset.action.split(':'),id=rest.join(':');
+ if(k==='nav'||k==='trend'){view=k==='trend'?'trends':id;if(k==='trend'){selected=id;filter='All shifts'}render();window.scrollTo(0,0)}
+ if(k==='day')dayForm(id||end);
+ if(k==='cancel')modal.close();
+ if(k==='lock')location.reload();
+ if(k==='sync')syncDevice();
+ if(k==='schedule'&&privateMode)local('schedule').then(r=>preview(new File([r.csv],'shifts.csv'))).catch(()=>toast('Use the shift CSV file instead.'));
+ if(k==='pause')ask('Pause device imports','<p class="full">Stop reading the local cache. The separate Mac sync job will continue until you stop it.</p>',next=>{next.sync=false},'','Pause');
+ if(k==='goal')ask('Sleep target',number('goal','Hours per day',db.goal,24,.1,true), (next,f)=>{next.goal=f.goal});
+ if(k==='backup'&&privateMode)download(JSON.stringify(box),'PerformanceMD-'+today()+'.pmd','application/octet-stream');
+ if(k==='template')download(templates[id]+'\n',id+'.csv','text/csv');
+ if(k==='history'){chosen=testKey(db.tests.find(t=>t.id===id));render();$('labselect').scrollIntoView({block:'center'})}
+ if(k==='file'&&privateMode){const f=db.tests.find(t=>t.id===id).file;download(bytes(f.data),f.name,f.type)}
+ if(k==='del'){
+  const [type,ident]=rest;
+  if(type==='agents'&&db.journal.some(j=>j.agent===ident)){$('err').textContent='This item has journal history. Set its last day to end it, or delete its journal entries first.';return}
+  ask('Delete this entry?','<p class="full">This removes the saved entry and any attached file. A connected source may import daily measurements again.</p>',next=>{if(type==='days')delete next.days[ident];else next[type]=next[type].filter(r=>r.id!==ident)},'','Confirm delete')
+ }
+ const kinds={session:'sessions',agent:'agents',journal:'journal',test:'tests'};
+ if(kinds[k])editRecord(kinds[k],id);
+ if(k==='dose')editRecord('journal','',id);
+});
+if(privateMode){
+ local('vault').then(v=>{box=v;unlockForm()}).catch(()=>root.textContent='Unable to read the local record. Reopen the Mac launcher.');
+ setInterval(()=>{if(db?.sync)syncDevice(true)},900000)
+}else{db=samples(blank());render()}
+</script></body>
+</html>
