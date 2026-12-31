@@ -49,21 +49,21 @@ function plot(rows,key,color){
  for(let r of points){
   let x=6+288*(Date.parse(r.date)-first)/duration,y=min===max?45:82-74*(r[key]-min)/(max-min);
   if(prev&&Date.parse(r.date)-prev.date===86400000)svg+='<path stroke="'+color+'" stroke-width="2" d="M'+prev.x+' '+prev.y+'L'+x+' '+y+'"/>';
-  svg+='<circle fill="'+color+'" r="2.8" cx="'+x+'" cy="'+y+'"><title>'+r.date+' Â· '+r[key]+'</title></circle>';prev={date:Date.parse(r.date),x,y}
+  svg+='<circle fill="'+color+'" r="2.8" cx="'+x+'" cy="'+y+'"><title>'+r.date+' · '+r[key]+'</title></circle>';prev={date:Date.parse(r.date),x,y}
  }
  return svg+'</svg>'
 }
 function show(){
  let days=+$('period').value,latest=records.at(-1).date;
  const rows=records.filter(r=>!days||Date.parse(latest)-Date.parse(r.date)<days*86400000);
- $('range').textContent=rows[0].date+' â€“ '+latest;
+ $('range').textContent=rows[0].date+' – '+latest;
  $('tiles').innerHTML=fields.map(([k,name,u,,color])=>{
   let a=rows.filter(r=>k in r);
-  return '<article><h2>'+name+'</h2>'+(a.length?'<b>'+a.at(-1)[k]+' '+u+'</b><small>Latest Â· '+a.at(-1).date+'</small>'+plot(rows,k,color)+'<small>Average '+(a.reduce((s,r)=>s+r[k],0)/a.length).toFixed(1)+' '+u+' Â· '+a.length+' days</small>':'<p>No readings</p>')+'</article>'
+  return '<article><h2>'+name+'</h2>'+(a.length?'<b>'+a.at(-1)[k]+' '+u+'</b><small>Latest · '+a.at(-1).date+'</small>'+plot(rows,k,color)+'<small>Average '+(a.reduce((s,r)=>s+r[k],0)/a.length).toFixed(1)+' '+u+' · '+a.length+' days</small>':'<p>No readings</p>')+'</article>'
  }).join('');
- $('history').innerHTML='<table><thead><tr><th>Date</th><th>Sleep (h)</th><th>HRV (ms)</th><th>Readiness</th></tr></thead><tbody>'+rows.reverse().map(r=>'<tr><td>'+r.date+'</td>'+fields.map(([k])=>'<td>'+(r[k]??'â€”')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ $('history').innerHTML='<table><thead><tr><th>Date</th><th>Sleep (h)</th><th>HRV (ms)</th><th>Readiness</th></tr></thead><tbody>'+rows.reverse().map(r=>'<tr><td>'+r.date+'</td>'+fields.map(([k])=>'<td>'+(r[k]??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
  $('data').hidden=false;$('clear').hidden=false;$('help').open=false;
- $('status').textContent=handle?'Local file Â· rechecks every 15 min':'Local snapshot Â· reopen to refresh';
+ $('status').textContent=handle?'Local file · rechecks every 15 min':'Local snapshot · reopen to refresh';
 }
 async function load(file,h=null){
  let id=++generation;
